@@ -26,4 +26,3 @@ function bindSweetBox(table,{begin,show,chirp,storageGet,storagePut}){
   if(old!==null&&/^[0-5]$/.test(old)){last=Number(old);wrapper(true,last)}else wrapper(false,draw())
  }
 }
-

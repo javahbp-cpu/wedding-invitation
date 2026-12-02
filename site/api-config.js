@@ -1,4 +1,6 @@
 'use strict';
-// 发布前填写线上 API 地址。本机预览自动使用本机服务。
-const weddingApiOrigin = ['localhost','127.0.0.1'].includes(location.hostname) ? '' : '';
+// 正式请柬使用云端回执服务，本地预览使用同源接口。
+const weddingApiOrigin = location.hostname === 'javahbp-cpu.github.io'
+  ? 'https://wedding-rsvp.javahbp-wedding.workers.dev'
+  : '';
 const weddingApiUrl = path => weddingApiOrigin + path;
