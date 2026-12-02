@@ -1,21 +1,19 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const panel = $('#panel'), content = $('#content');
-let current=0, flipped=false, toneOn=false, audioContext, shotTimer, opener, pending=false;
+let current=0, flipped=false, audioContext, shotTimer, opener, pending=false;
 const photoURL=i=>'photos/'+photos[i][0]+'.webp';
 function heading(tag,title){return '<h2>'+title+'</h2>'}
 function chirp(notes=[523,659,784]){
- if(!toneOn)return;
+ if($('#wedding-music').paused)return;
  try{
   audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
   audioContext.resume().catch(()=>{});
   notes.forEach((hz,i)=>{const oscillator=audioContext.createOscillator(),gain=audioContext.createGain(),time=audioContext.currentTime+i*.10;
    oscillator.type='sine';oscillator.frequency.value=hz;gain.gain.setValueAtTime(.001,time);gain.gain.exponentialRampToValueAtTime(.09,time+.01);gain.gain.exponentialRampToValueAtTime(.001,time+.16);
    oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(time);oscillator.stop(time+.18)});
- }catch{toneOn=false;syncSound()}
+ }catch{}
 }
-function syncSound(){$('#sound').setAttribute('aria-pressed',String(toneOn));$('#sound').setAttribute('aria-label',toneOn?'关闭互动音效':'开启互动音效')}
-$('#sound').onclick=()=>{toneOn=!toneOn;syncSound();chirp()};
 function show(markup){content.innerHTML=markup;panel.scrollTop=0}
 function openPage(key,trigger,index=0){
  cancelPhoto();stopTour();
