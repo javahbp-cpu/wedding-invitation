@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.dev.vars*
+本地数据/
+验收输出/
+*.log
+
+部署私密/
+发布检查/

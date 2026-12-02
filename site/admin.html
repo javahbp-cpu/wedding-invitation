@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>婚宴回执簿 · 胡保盼与赵康悦</title><link rel="stylesheet" href="admin.css"><script defer src="api-config.js"></script><script defer src="admin.js"></script></head>
+<body><header><div><img src="art/cherry.png" alt=""> 胡保盼 ♡ 赵康悦 <span>2027.02.21</span></div></header><main><h1>婚宴回执簿</h1>
+<form id="login"><label for="password">管理口令</label><input id="password" type="password" required autocomplete="current-password"><button>查看回执</button></form><p id="notice" role="status"></p>
+<section id="book" hidden><div class="totals"><article><small>男方 · 上京村</small><strong id="groom">0</strong> 人</article><article><small>女方 · 陈家山村</small><strong id="bride">0</strong> 人</article><article><small>出席总人数</small><strong id="total">0</strong> 人</article></div>
+<p class="hint">两边都参加的亲友，两村各备一席，总人数按回执计一次。</p>
+<div class="toolbar"><label>宴席 <select id="filter"><option value="all">全部宴席</option><option value="groom">男方 · 上京村</option><option value="bride">女方 · 陈家山村</option><option value="both">仅两边都参加</option></select></label><button id="refresh">刷新</button><button id="export">导出当前名单</button><button id="logout">退出</button></div>
+<p id="result-count"></p><div class="tablewrap"><table><thead><tr><th>姓名</th><th>宴席</th><th>人数</th><th>更新时间（北京时间）</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">还没有符合条件的回执。</p></div></section></main></body></html>

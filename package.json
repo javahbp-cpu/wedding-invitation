@@ -1,0 +1,1 @@
+{"name":"wedding-valley-v3","private":true,"type":"module","scripts":{"start":"node start.mjs"},"devDependencies":{"wrangler":"4.170.0"}}
