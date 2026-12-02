@@ -19,8 +19,8 @@ function openAlbum(album,trigger,initial=0){
  let index=initial;
  function render(){
   panel.classList.remove('album-mode');
-  const [file,caption]=photos[album.items[index]],source='photos/'+file+'.webp';
-  show('<h2>'+album.name+'</h2><figure class="studio-print"><img alt="'+caption+'的婚纱照" src="'+source+'"><figcaption>'+caption+'</figcaption></figure>'+
+  const [file,caption,description]=photos[album.items[index]],source='photos/'+file+'.webp';
+  show('<h2>'+album.name+'</h2><figure class="studio-print"><img alt="'+description+'" src="'+source+'"><figcaption>'+caption+'</figcaption></figure>'+
    '<div class="navrow"><button id="previous">上一张</button><span aria-live="polite">'+(index+1)+' / '+album.items.length+'</span><button id="following">下一张</button></div>'+
    '<div class="photo-actions">'+(place==='studio'?'<button id="stamp" class="primary">去柜台盖章</button>':'<a class="primary" data-travel href="studio.html?photo='+encodeURIComponent(file)+'">去照相馆盖章</a>')+'</div>');
   const step=n=>{index=(index+n+album.items.length)%album.items.length;render()};

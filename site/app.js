@@ -49,7 +49,7 @@ function letter(){
 }
 function move(delta){current=(current+delta+photos.length)%photos.length;flipped=false;picture()}
 function picture(){
- const caption=photos[current][1];const front='<img src="'+photoURL(current)+'" alt="'+caption+'的婚纱照"><small>'+caption+' · 点击翻面</small>';
+ const caption=photos[current][1];const front='<img src="'+photoURL(current)+'" alt="'+photos[current][2]+'"><small>'+caption+' · 点击翻面</small>';
  show('<button class="polaroid" aria-label="翻转照片">'+(flipped?'<span class="photoBack">「'+caption+'」<br>胡保盼 ♥ 赵康悦<br>2027 年春 · 婚礼留念</span>':front)+'</button><div class="navrow"><button id="prev">上一张</button><span aria-live="polite">'+(current+1)+' / '+photos.length+'</span><button id="next">下一张</button></div><button id="keep-print" class="keepsake-btn">盖章留一张喜照</button>');
  $('#keep-print').onclick=async event=>{
   const button=event.currentTarget;button.disabled=true;
